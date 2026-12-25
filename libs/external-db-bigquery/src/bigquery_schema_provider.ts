@@ -77,7 +77,7 @@ export default class SchemaProvider implements ISchemaProvider {
                                    .catch(translateErrorCodes)
         
         if (res.length === 0) {
-            throw new errors.CollectionDoesNotExists('Collection does not exists', collectionName)
+            throw new errors.CollectionDoesNotExists('Collection does not exist', collectionName)
         }
 
         return {

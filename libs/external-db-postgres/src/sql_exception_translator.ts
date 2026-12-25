@@ -23,11 +23,11 @@ export const notThrowingTranslateErrorCodes = (err: any, collectionName: string,
         case '23505':
             return new ItemAlreadyExists(`Item already exists: ${err.message}`, err.table, extractDuplicatedItem(err))
         case '42P01':
-            return new CollectionDoesNotExists('Collection does not exists', err.table)
+            return new CollectionDoesNotExists('Collection does not exist', err.table)
         case '28P01':
             return new DbConnectionError(`Access to database denied - probably wrong credentials,sql message:  ${err.message}`)
         case '3D000':
-            return new DbConnectionError(`Database does not exists or you don't have access to it, sql message: ${err.message}`)
+            return new DbConnectionError(`Database does not exist or you don't have access to it, sql message: ${err.message}`)
         case 'ENOTFOUND':
         case 'EAI_AGAIN':
             return new DbConnectionError('Database host is unavailable.')

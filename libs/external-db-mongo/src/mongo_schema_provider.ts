@@ -81,7 +81,7 @@ export default class SchemaProvider implements ISchemaProvider {
 
         const collection = await this.collectionDataFor(collectionName)
         if (!collection) {
-            throw new CollectionDoesNotExists('Collection does not exists')
+            throw new CollectionDoesNotExists('Collection does not exist')
         }
         const fields = collection.fields
 
@@ -101,7 +101,7 @@ export default class SchemaProvider implements ISchemaProvider {
 
         const collection = await this.collectionDataFor(collectionName)
         if (!collection) {
-            throw new CollectionDoesNotExists('Collection does not exists')
+            throw new CollectionDoesNotExists('Collection does not exist')
         }
         const fields = collection.fields
 
@@ -119,7 +119,7 @@ export default class SchemaProvider implements ISchemaProvider {
         const collection = await this.collectionDataFor(collectionName)
 
         if (!collection) {
-            throw new CollectionDoesNotExists('Collection does not exists')
+            throw new CollectionDoesNotExists('Collection does not exist')
         }
         
         await this.client.db()
@@ -135,7 +135,7 @@ export default class SchemaProvider implements ISchemaProvider {
         validateTable(collectionName)
         const collection = await this.collectionDataFor(collectionName)
         if (!collection) {
-            throw new CollectionDoesNotExists('Collection does not exists', collectionName)
+            throw new CollectionDoesNotExists('Collection does not exist', collectionName)
         }
         return {
             id: collectionName,

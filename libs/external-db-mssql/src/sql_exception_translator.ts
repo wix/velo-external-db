@@ -6,7 +6,7 @@ export const notThrowingTranslateErrorCodes = (err: any, collectionName?: string
     if (err.number) {
         switch (err.number) {
             case 4902:
-                return new CollectionDoesNotExists('Collection does not exists', collectionName)
+                return new CollectionDoesNotExists('Collection does not exist', collectionName)
             case 2705:
                 return new FieldAlreadyExists('Collection already has a field with the same name', collectionName, extractColumnName(err.message))
             case 2627: 

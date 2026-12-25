@@ -60,7 +60,7 @@ export default class SchemaProvider implements ISchemaProvider {
         await validateSystemFields(column.name)
         const collection = await this.describeCollection(collectionName)
         if (!collection)
-            throw new CollectionDoesNotExists('Collection does not exists')
+            throw new CollectionDoesNotExists('Collection does not exist')
 
         if (this.columnExists(collection, column.name))
             throw new FieldAlreadyExists('Collection already has a field with the same name')
@@ -73,7 +73,7 @@ export default class SchemaProvider implements ISchemaProvider {
         await validateSystemFields(columnName)
         const collection = await this.describeCollection(collectionName)
         if (!collection)
-            throw new CollectionDoesNotExists('Collection does not exists')
+            throw new CollectionDoesNotExists('Collection does not exist')
         if (!this.columnExists(collection, columnName))
             throw new FieldDoesNotExist('Collection does not contain a field with this name')
 
@@ -85,7 +85,7 @@ export default class SchemaProvider implements ISchemaProvider {
     async describeCollection(collectionName: string) {
         const collection = (await this.list()).find(schemas => schemas.id === collectionName)
         if (!collection)
-            throw new CollectionDoesNotExists('Collection does not exists')
+            throw new CollectionDoesNotExists('Collection does not exist')
         return collection.fields
     }
 

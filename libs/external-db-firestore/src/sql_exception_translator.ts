@@ -19,7 +19,7 @@ export const notThrowingTranslateErrorCodes = (err: any) => {
 
     switch (err.code) {
         case 5:
-            return new ItemDoesNotExists(`Item doesn't exists: ${err.details}`, collectionName, itemId)
+            return new ItemDoesNotExists(`Item doesn't exist: ${err.details}`, collectionName, itemId)
         case 6:
             return new ItemAlreadyExists(`Item already exists: ${err.details}`, collectionName, itemId)
         case 7:
