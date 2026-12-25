@@ -24,9 +24,9 @@ export const notThrowingTranslateErrorCodes = (err: any, collectionName?: string
             } else if (err.details.includes('Instance')) {
                 return new DbConnectionError(`Access to database denied - wrong credentials or host is unavailable, sql message:  ${err.details} `)
             } else if (err.details.includes('Database')) {
-                return new DbConnectionError(`Database does not exists or you don't have access to it, sql message: ${err.details}`)
+                return new DbConnectionError(`Database does not exist or you don't have access to it, sql message: ${err.details}`)
             } else if (err.details.includes('Row') && err.details.includes('not found')) {
-                return new ItemDoesNotExists(`Item doesn't exists: ${err.details}`, collectionName, extractId(err.details))
+                return new ItemDoesNotExists(`Item doesn't exist: ${err.details}`, collectionName, extractId(err.details))
             } else if (err.details.includes('Table')) {
                 console.log({ details: err.details, collectionName })
                 

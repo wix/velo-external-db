@@ -92,7 +92,7 @@ export default class SchemaProvider implements ISchemaProvider {
         const res = recordSetToObj(rows)
 
         if (res.length === 0) {
-            throw new CollectionDoesNotExists('Collection does not exists', collectionName)
+            throw new CollectionDoesNotExists('Collection does not exist', collectionName)
         }
 
         return {

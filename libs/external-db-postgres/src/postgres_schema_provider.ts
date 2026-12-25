@@ -115,7 +115,7 @@ export default class SchemaProvider implements ISchemaProvider {
         const res = await this.pool.query('SELECT table_name, column_name AS field, data_type, udt_name AS type, character_maximum_length FROM information_schema.columns WHERE table_schema = $1 AND table_name = $2 ORDER BY table_name', ['public', collectionName])
                               .catch( err => translateErrorCodes(err, collectionName) )
         if (res.rows.length === 0) {
-            throw new CollectionDoesNotExists('Collection does not exists', collectionName)
+            throw new CollectionDoesNotExists('Collection does not exist', collectionName)
         }
 
         const fields = res.rows.map(r => ({ field: r.field, type: r.type })).map(r => this.appendAdditionalRowDetails(r))

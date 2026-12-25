@@ -77,7 +77,7 @@ export default class SchemaProvider implements ISchemaProvider {
         const collection = await collectionRef.get()
 
         if (!collection.exists) {
-            throw new CollectionDoesNotExists('Collection does not exists', collectionName)
+            throw new CollectionDoesNotExists('Collection does not exist', collectionName)
         }
         const { fields } = collection.data() as { id: string, fields: { type: string, subtype: string, name: string}[]}
 
@@ -97,7 +97,7 @@ export default class SchemaProvider implements ISchemaProvider {
         const collection = await collectionRef.get()
 
         if (!collection.exists) {
-            throw new CollectionDoesNotExists('Collection does not exists', collectionName)
+            throw new CollectionDoesNotExists('Collection does not exist', collectionName)
         }
         const { fields } = collection.data() as any
 
@@ -115,7 +115,7 @@ export default class SchemaProvider implements ISchemaProvider {
         const collection = await collectionRef.get()
 
         if (!collection.exists) {
-            throw new CollectionDoesNotExists('Collection does not exists', collectionName)
+            throw new CollectionDoesNotExists('Collection does not exist', collectionName)
         }
 
         const { fields } = collection.data() as any
@@ -131,7 +131,7 @@ export default class SchemaProvider implements ISchemaProvider {
             .get()
 
         if (!collection.exists) {
-            throw new CollectionDoesNotExists('Collection does not exists', collectionName)
+            throw new CollectionDoesNotExists('Collection does not exist', collectionName)
         }
 
         const { fields } = collection.data() as any
